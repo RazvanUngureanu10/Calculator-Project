@@ -20,6 +20,12 @@ public class NumStack {
 
   }
 
-
-
+  public float top() throws EmptyStackException, BadType { //test4
+    if (numStack.size() == 0) {
+      throw new EmptyStackException();
+    }
+    return 0;
+  }
 }
+
+

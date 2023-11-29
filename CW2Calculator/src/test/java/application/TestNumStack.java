@@ -7,20 +7,20 @@ import org.junit.jupiter.api.Test;
 
 class TestNumStack {
 
-  @Test
+  @Test //1
   public void testStackSizeZero() {
       NumStack numStack = new NumStack();
       assertEquals(0, numStack.size());
   }
   
-  @Test
+  @Test //2
   public void testPushFloatCheckSize() {
       NumStack numStack = new NumStack();
       numStack.push(5.5f);
       assertEquals(1, numStack.size());
   }
   
-  @Test
+  @Test //2
   public void testPushFiveFloatEntriesCheckSize() {
       NumStack numStack = new NumStack();
       assertEquals(0, numStack.size());
@@ -41,5 +41,10 @@ class TestNumStack {
       assertEquals(5, numStack.size());
   }
   
+  @Test //3
+  public void testTopWhenNumStackIsEmpty() {
+      NumStack numStack = new NumStack();
+      assertThrows(EmptyStackException.class, numStack::top);
+  }
 
 }
