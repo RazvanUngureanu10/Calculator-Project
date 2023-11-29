@@ -1,0 +1,45 @@
+package application;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.util.EmptyStackException;
+import org.junit.jupiter.api.Test;
+
+class TestNumStack {
+
+  @Test
+  public void testStackSizeZero() {
+      NumStack numStack = new NumStack();
+      assertEquals(0, numStack.size());
+  }
+  
+  @Test
+  public void testPushFloatCheckSize() {
+      NumStack numStack = new NumStack();
+      numStack.push(5.5f);
+      assertEquals(1, numStack.size());
+  }
+  
+  @Test
+  public void testPushFiveFloatEntriesCheckSize() {
+      NumStack numStack = new NumStack();
+      assertEquals(0, numStack.size());
+
+      numStack.push(10.5f);
+      assertEquals(1, numStack.size());
+
+      numStack.push(20.7f);
+      assertEquals(2, numStack.size());
+
+      numStack.push(30.2f);
+      assertEquals(3, numStack.size());
+
+      numStack.push(40.0f);
+      assertEquals(4, numStack.size());
+
+      numStack.push(50.9f);
+      assertEquals(5, numStack.size());
+  }
+  
+
+}

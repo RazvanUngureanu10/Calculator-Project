@@ -1,0 +1,25 @@
+package application;
+
+import java.util.EmptyStackException;
+
+public class NumStack {
+
+  private Stack2 numStack; // test1
+
+  public NumStack() {
+    this.numStack = new Stack2(); // test1
+  }
+
+  public int size() {
+    return numStack.size(); // test1
+  }
+
+  public void push(float value) { // test2
+    Entry entry = new Entry(value);
+    numStack.push(entry);
+
+  }
+
+
+
+}
