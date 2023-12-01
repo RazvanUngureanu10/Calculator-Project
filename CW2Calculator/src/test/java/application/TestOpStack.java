@@ -74,7 +74,7 @@ class TestOpStack {
     assertThrows(EmptyStackException.class, opStack::pop);
   }
 
-  @Test
+  @Test // 8
   public void testOpPopReturnsSymbol() throws EmptyStackException, BadType {
     OpStack opStack = new OpStack();
     opStack.push(Symbol.MINUS);
