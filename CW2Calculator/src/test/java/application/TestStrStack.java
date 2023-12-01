@@ -63,6 +63,19 @@ class TestStrStack {
     assertEquals("Three", strStack.top());
   }
 
+  @Test // 7
+  public void testPopWhenStrStackIsEmpty() {
+    StrStack strStack = new StrStack();
+    assertThrows(EmptyStackException.class, strStack::pop);
+  }
+  
+  @Test // 8
+  public void testPopReturnsString() throws EmptyStackException, BadType {
+      StrStack strStack = new StrStack();
+      strStack.push("Last");
+      assertEquals("Last", strStack.pop());
+  }
+
 
 
 }
