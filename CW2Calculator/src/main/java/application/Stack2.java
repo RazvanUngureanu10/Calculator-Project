@@ -6,7 +6,7 @@ import java.util.EmptyStackException;
 /**
  * @author Razvan Stack2 is a stack implementation using ArrayList to store elements inside of it.
  */
-public class Stack2 { //Stack implementation which takes ArrayList<Entry> and size as fields.
+public class Stack2 { // Stack implementation which takes ArrayList<Entry> and size as fields.
   private ArrayList<Entry> entries;
   private int size;
 
@@ -60,15 +60,13 @@ public class Stack2 { //Stack implementation which takes ArrayList<Entry> and si
    * @return The top Entry of the stack that was removed.
    * @throws EmptyStackException If the stack is empty.
    */
-  public Entry pop() { // Removes the entry at the top of the stack.
+  public Entry pop() {
     if (size > 0) {
-      return entries.remove(size - 1);
+      size = size - 1;
+      return entries.remove(size);
     } else {
       throw new EmptyStackException();
     }
   }
-
-
-
 }
 

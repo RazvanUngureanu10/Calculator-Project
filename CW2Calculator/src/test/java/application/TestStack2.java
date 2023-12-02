@@ -101,6 +101,23 @@ class TestStack2 {
     assertEquals(entry5, stack.top());
   }
 
+  @Test // Test 9 Added to fix pop method that would not work on second pop. Reworked pop method to
+  // decrement in size.
+  public void testPop() {
+    Stack2 stack = new Stack2();
+    Entry entry1 = new Entry("First");
+    Entry entry2 = new Entry("Second");
+    stack.push(entry1);
+    stack.push(entry2);
+    Entry poppedEntry = stack.pop();
+    assertEquals(entry2, poppedEntry);
+    assertEquals(1, stack.size());
+    poppedEntry = stack.pop();
+    assertEquals(entry1, poppedEntry);
+    assertEquals(0, stack.size());
+    assertThrows(EmptyStackException.class, () -> stack.pop());
+  }
+
 
 }
 
