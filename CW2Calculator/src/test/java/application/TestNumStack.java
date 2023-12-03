@@ -71,7 +71,7 @@ class TestNumStack {
   }
 
   @Test // 8
-  public void testPopAfterPushFloat() {
+  public void testPopAfterPushFloat() throws EmptyStackException, BadType {
     NumStack numStack = new NumStack();
     numStack.push(10.5f);
     assertEquals(10.5f, numStack.pop());
