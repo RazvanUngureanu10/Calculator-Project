@@ -28,11 +28,12 @@ public class NumStack {
     return entry.getValue(); // faked 5.5 to return for test to push 5 entries.
   }
 
-  public float pop() throws EmptyStackException {
+  public float pop() throws EmptyStackException, BadType {
     if (numStack.size() == 0) {
       throw new EmptyStackException(); // test 7
     }
-    return (float) 10.5; // faked return float 10.5
+    Entry entry = numStack.pop();
+    return entry.getValue(); // faked return float 10.5, then changed to return real get value
 
   }
 
