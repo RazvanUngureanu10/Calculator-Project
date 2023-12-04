@@ -38,4 +38,8 @@ public class OpStack {
 
   }
 
+  public boolean isEmpty() {
+    return opStack.size() == 0;
+
+  }
 }
