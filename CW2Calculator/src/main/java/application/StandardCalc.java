@@ -12,6 +12,8 @@ public class StandardCalc {
 
       if (operator.equals("+")) {
         result += operand;
+      } else if (operator.equals("-")) {
+        result -= operand;
       } else {
         throw new InvalidExpression("Invalid expression: " + expression);
       }

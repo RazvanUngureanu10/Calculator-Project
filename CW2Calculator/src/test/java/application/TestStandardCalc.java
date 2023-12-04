@@ -20,6 +20,13 @@ public class TestStandardCalc {
     float resultAddition = StandardCalc.evaluateInfix("5 + 3");
     assertEquals(8, resultAddition);
   }
+  
+  @Test // Test 3 Added elseif statement to handle subtraction operation
+  void testEvaluateInfix_SimpleSubtraction()
+      throws InvalidExpression, EmptyStackException, BadType {
+    float resultSubtraction = StandardCalc.evaluateInfix("5 - 3");
+    assertEquals(2, resultSubtraction);
+  }
 
 
 
