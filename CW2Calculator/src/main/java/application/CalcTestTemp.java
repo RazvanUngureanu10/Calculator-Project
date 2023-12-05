@@ -5,10 +5,11 @@ import java.util.EmptyStackException;
 public class CalcTestTemp {
   public static class TestCalculator {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InvalidExpression {
       testNumStack();
       testOpStack();
       testStrStack();
+      testStandardCalc();
     }
 
     private static void testNumStack() {
@@ -39,6 +40,16 @@ public class CalcTestTemp {
         strStack.push("World");
         System.out.println("Top value in StrStack: " + strStack.top());
         System.out.println("Popped value from StrStack: " + strStack.pop());
+      } catch (EmptyStackException | BadType e) {
+        e.printStackTrace();
+      }
+    }
+
+    private static void testStandardCalc() throws InvalidExpression {
+      String infixExpression = "( 5 * ( 6 + 7 ) ) - 2";
+      try {
+        float result = StandardCalc.evaluateInfix(infixExpression);
+        System.out.println("Result of infix expression: " + result);
       } catch (EmptyStackException | BadType e) {
         e.printStackTrace();
       }
