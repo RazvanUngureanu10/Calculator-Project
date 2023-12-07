@@ -8,6 +8,7 @@ public class StandardCalc {
     NumStack numStack = new NumStack();
     OpStack opStack = new OpStack();
 
+
     String[] tokens = expression.split("\\s+");
 
     for (String token : tokens) {
@@ -31,6 +32,17 @@ public class StandardCalc {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.DIVIDE);
+      } else if (token.equals("(")) {
+        opStack.push(Symbol.LEFT_BRACKET);
+      } else if (token.equals(")")) {
+        while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
+          performOperation(numStack, opStack.pop());
+        }
+        if (!opStack.isEmpty()) {
+          opStack.pop();
+        } else {
+          throw new InvalidExpression("Incorrect brackets ");
+        }
       } else {
         try {
           float value = Float.parseFloat(token);
@@ -52,9 +64,12 @@ public class StandardCalc {
   private static int precendence(Symbol symbol) {
     if (symbol == Symbol.TIME || symbol == Symbol.DIVIDE) {
       return 2;
+    } else if (symbol == Symbol.PLUS || symbol == Symbol.MINUS) {
+      return 1;
     }
     return 0;
   }
+
 
 
   private static void performOperation(NumStack numStack, Symbol symbol)

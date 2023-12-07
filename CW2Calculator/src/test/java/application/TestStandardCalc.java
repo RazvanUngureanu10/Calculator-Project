@@ -80,18 +80,28 @@ public class TestStandardCalc {
   }
 
   @Test // Added test to verify more complex expressions with multiply two times to check for bugs
-  public void testEvaluateComplexExpressionWithTIME()
+  public void testComplexExpressionWithTIME()
       throws EmptyStackException, InvalidExpression, BadType {
     float result = StandardCalc.evaluateInfix("2 * 3 * 4");
     assertEquals(24.0f, result);
   }
-  
+
   @Test // Added test to verify more complex expressions divide two times to check for bugs
-  public void testEvaluateComplexExpressionWithDIVIDE()
+  public void testComplexExpressionWithDIVIDE()
       throws EmptyStackException, InvalidExpression, BadType {
     float result = StandardCalc.evaluateInfix("24 / 4 / 2");
     assertEquals(3.0f, result);
   }
+
+  @Test // Added test to verify if brackets work within expression and added brackets in token loop
+        // and added another while loop to check if top is not equal to left_bracket, to pop the
+        // stack.
+  public void testExpressionWithBrackets() throws EmptyStackException, BadType, InvalidExpression {
+    float result = StandardCalc.evaluateInfix("( 2 + 3 ) * 4");
+    assertEquals(20.0f, result);
+  }
+
+
 }
 
 
