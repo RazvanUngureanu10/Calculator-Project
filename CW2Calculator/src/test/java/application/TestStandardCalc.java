@@ -48,6 +48,17 @@ public class TestStandardCalc {
     assertEquals(4.0f, result);
   }
 
+  @Test // Added prescendence method in order to evaluate the order in which the operators should
+        // come in, in order to give the correct result. Added 'TIME' to check the priority of '*'
+        // operator over '+' in an expression.
+  public void testPrecedenceOrder() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 + 4 * 4");
+    assertEquals(18.0f, result);
+
+  }
+
+
 
 }
+
 

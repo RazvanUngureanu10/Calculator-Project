@@ -22,7 +22,7 @@ public class StandardCalc {
         }
         opStack.push(Symbol.MINUS);
       } else if (token.equals("*")) {
-        while (!opStack.isEmpty() && opStack.top() != Symbol.TIME) {
+        while (!opStack.isEmpty() && precendence(opStack.top()) >= precendence(Symbol.TIME)) {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.TIME);
@@ -46,6 +46,14 @@ public class StandardCalc {
     }
     return numStack.pop();
 
+  }
+
+
+  private static int precendence(Symbol symbol) {
+    if (symbol == Symbol.TIME) {
+      return 2;
+    }
+    return 0;
   }
 
 
