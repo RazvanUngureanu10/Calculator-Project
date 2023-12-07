@@ -96,9 +96,16 @@ public class TestStandardCalc {
   @Test // Added test to verify if brackets work within expression and added brackets in token loop
         // and added another while loop to check if top is not equal to left_bracket, to pop the
         // stack.
-  public void testExpressionWithBrackets() throws EmptyStackException, BadType, InvalidExpression {
+  public void testExpressionWithBrackets() throws EmptyStackException, InvalidExpression, BadType {
     float result = StandardCalc.evaluateInfix("( 2 + 3 ) * 4");
     assertEquals(20.0f, result);
+  }
+
+  @Test // Added test to verify a complex infix expression and to make sure functionality is
+  // correct.
+  public void testComplexInfixExpression() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("( 5 * ( 6 + 7 ) ) - 2");
+    assertEquals(63.0f, result);
   }
 
 
