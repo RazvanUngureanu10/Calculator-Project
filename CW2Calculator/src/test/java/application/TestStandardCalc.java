@@ -57,6 +57,14 @@ public class TestStandardCalc {
 
   }
 
+  @Test // Added DIVIDE to precendence to evaluate order of division with higher priority than other
+        // operators other than TIME which is on the same priority.
+  public void testPrecedenceOrder2() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("3 + 16 / 4");
+    assertEquals(7.0f, result);
+
+  }
+
 
 
 }

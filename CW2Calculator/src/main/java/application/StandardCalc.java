@@ -27,7 +27,7 @@ public class StandardCalc {
         }
         opStack.push(Symbol.TIME);
       } else if (token.equals("/")) {
-        while (!opStack.isEmpty() && opStack.top() != Symbol.DIVIDE) {
+        while (!opStack.isEmpty() && precendence(opStack.top()) >= precendence(Symbol.DIVIDE)) {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.DIVIDE);
@@ -50,7 +50,7 @@ public class StandardCalc {
 
 
   private static int precendence(Symbol symbol) {
-    if (symbol == Symbol.TIME) {
+    if (symbol == Symbol.TIME || symbol == Symbol.DIVIDE) {
       return 2;
     }
     return 0;
