@@ -26,7 +26,11 @@ public class StandardCalc {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.TIME);
-
+      } else if (token.equals("/")) {
+        while (!opStack.isEmpty() && opStack.top() != Symbol.DIVIDE) {
+          performOperation(numStack, opStack.pop());
+        }
+        opStack.push(Symbol.DIVIDE);
       } else {
         try {
           float value = Float.parseFloat(token);
@@ -60,6 +64,9 @@ public class StandardCalc {
         break;
       case TIME:
         numStack.push(a * b);
+        break;
+      case DIVIDE:
+        numStack.push(a / b);
         break;
       default:
         throw new InvalidExpression("Invalid symbol encountered");

@@ -41,6 +41,12 @@ public class TestStandardCalc {
 
   }
 
+  @Test // Added division to the for loop to push "DIVIDE" onto opStack if "/" token is found in
+        // expression. Also added "/" in performOperation.
+  public void testDivision() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("12 / 3");
+    assertEquals(4.0f, result);
+  }
 
 
 }
