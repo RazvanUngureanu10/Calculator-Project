@@ -1,14 +1,36 @@
 package application;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.util.EmptyStackException;
 import org.junit.jupiter.api.Test;
 
 public class TestStandardCalc {
 
-  @Test
-  public void testEvaluateEmptyExpression() {
+  @Test // Test Added if statement to check if expression is empty in evaluateInfix
+  public void testEmptyExpression() {
     assertThrows(InvalidExpression.class, () -> {
       StandardCalc.evaluateInfix("");
     });
   }
+
+  @Test // Faked if statement to return 5 to pass addition test first. Then modified after
+        // testSubtraction by adding "PLUS" symbol to be checked in the for-loop to be tokenized.
+  public void testAddition() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 + 3");
+    assertEquals(5.0f, result);
+
+
+  }
+
+  @Test // Split expression into tokens. Wrote for-loop to iterate through tokens by checking
+        // opStack. Added performOperation method that pops two numbers from numStack and performs
+        // operation indicated by symbol. Result is pushed back on numStack. Added "MINUS" in for-loop.
+  public void testSubtraction() throws InvalidExpression, BadType, EmptyStackException {
+    String expression = ("10 - 3");
+    float result = StandardCalc.evaluateInfix(expression);
+    assertEquals(7.0f, result);
+  }
+  
+  
 }
