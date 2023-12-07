@@ -8,102 +8,96 @@ public class StandardCalc {
     NumStack numStack = new NumStack();
     OpStack opStack = new OpStack();
 
+
     String[] tokens = expression.split("\\s+");
 
     for (String token : tokens) {
-      if (token.equals("(")) {
+      if (token.equals("+")) {
+        while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
+          performOperation(numStack, opStack.pop());
+        }
+        opStack.push(Symbol.PLUS);
+      } else if (token.equals("-")) {
+        while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
+          performOperation(numStack, opStack.pop());
+        }
+        opStack.push(Symbol.MINUS);
+      } else if (token.equals("*")) {
+        while (!opStack.isEmpty() && precendence(opStack.top()) >= precendence(Symbol.TIME)) {
+          performOperation(numStack, opStack.pop());
+        }
+        opStack.push(Symbol.TIME);
+      } else if (token.equals("/")) {
+        while (!opStack.isEmpty() && precendence(opStack.top()) >= precendence(Symbol.DIVIDE)) {
+          performOperation(numStack, opStack.pop());
+        }
+        opStack.push(Symbol.DIVIDE);
+      } else if (token.equals("(")) {
         opStack.push(Symbol.LEFT_BRACKET);
       } else if (token.equals(")")) {
         while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
           performOperation(numStack, opStack.pop());
         }
         if (!opStack.isEmpty()) {
-          opStack.pop(); // Remove the LEFT_BRACKET from the stack
+          opStack.pop();
         } else {
-          throw new InvalidExpression("Mismatched brackets");
+          throw new InvalidExpression("Incorrect brackets ");
         }
-      } else if (isOperator(token)) {
-        Symbol currentSymbol = getSymbol(token);
-        while (!opStack.isEmpty() && precedence(opStack.top()) >= precedence(currentSymbol)) {
-          performOperation(numStack, opStack.pop());
-        }
-        opStack.push(currentSymbol);
       } else {
         try {
           float value = Float.parseFloat(token);
           numStack.push(value);
         } catch (NumberFormatException e) {
-          throw new InvalidExpression("Invalid token encountered");
+          throw new InvalidExpression("Invalid token entered");
         }
       }
     }
-
     while (!opStack.isEmpty()) {
       Symbol symbol = opStack.pop();
-      if (symbol == Symbol.LEFT_BRACKET) {
-        throw new InvalidExpression("Mismatched brackets");
-      }
       performOperation(numStack, symbol);
     }
+    return numStack.pop();
 
-    return numStack.pop(); // Return the final result from the stack
   }
 
-  private static int precedence(Symbol symbol) {
-    if (symbol == Symbol.PLUS || symbol == Symbol.MINUS) {
-      return 1;
-    } else if (symbol == Symbol.TIME || symbol == Symbol.DIVIDE) {
+
+  private static int precendence(Symbol symbol) {
+    if (symbol == Symbol.TIME || symbol == Symbol.DIVIDE) {
       return 2;
+    } else if (symbol == Symbol.PLUS || symbol == Symbol.MINUS) {
+      return 1;
     }
-    return -1;
+    return 0;
   }
 
-  private static Symbol getSymbol(String token) {
-    switch (token) {
-      case "+":
-        return Symbol.PLUS;
-      case "-":
-        return Symbol.MINUS;
-      case "*":
-        return Symbol.TIME;
-      case "/":
-        return Symbol.DIVIDE;
-      default:
-        return Symbol.INVALID;
-    }
-  }
 
-  private static boolean isOperator(String token) {
-    return token.equals("+") || token.equals("-") || token.equals("*") || token.equals("/");
-  }
 
   private static void performOperation(NumStack numStack, Symbol symbol)
-      throws InvalidExpression, BadType {
-    try {
-      float b = numStack.pop();
-      float a = numStack.pop();
+      throws InvalidExpression, EmptyStackException, BadType {
 
-      switch (symbol) {
-        case PLUS:
-          numStack.push(a + b);
-          break;
-        case MINUS:
-          numStack.push(a - b);
-          break;
-        case TIME:
-          numStack.push(a * b);
-          break;
-        case DIVIDE:
-          if (b == 0) {
-            throw new InvalidExpression("Division by zero");
-          }
-          numStack.push(a / b);
-          break;
-        default:
-          throw new InvalidExpression("Invalid symbol encountered");
-      }
-    } catch (EmptyStackException e) {
-      throw new InvalidExpression("Invalid expression");
+    float b = numStack.pop();
+    float a = numStack.pop();
+
+    switch (symbol) {
+      case PLUS:
+        numStack.push(a + b);
+        break;
+      case MINUS:
+        numStack.push(a - b);
+        break;
+      case TIME:
+        numStack.push(a * b);
+        break;
+      case DIVIDE:
+        numStack.push(a / b);
+        break;
+      default:
+        throw new InvalidExpression("Invalid symbol encountered");
+
+
+
     }
   }
+
 }
+

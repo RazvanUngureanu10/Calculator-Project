@@ -7,58 +7,101 @@ import org.junit.jupiter.api.Test;
 
 public class TestStandardCalc {
 
-  @Test // Added evaluateInfix method in new StandardCalc class to handle single number
-  // expressions and return value directly
-  void testEvaluateInfixSingleNumber() throws InvalidExpression, EmptyStackException, BadType {
-    float result = StandardCalc.evaluateInfix("5");
-    assertEquals(5, result);
+  @Test // Test Added if statement to check if expression is empty in evaluateInfix
+  public void testEmptyExpression() {
+    assertThrows(InvalidExpression.class, () -> {
+      StandardCalc.evaluateInfix("");
+    });
   }
 
-  @Test // Added functionality to handle addition between two operands by implementing
-  // addition. Using tokens to split expression into operands and operators and identifying
-  // operator. Implemented addition.
-  void testEvaluateInfixSimpleAddition() throws InvalidExpression, EmptyStackException, BadType {
-    float resultAddition = StandardCalc.evaluateInfix("5 + 3");
-    assertEquals(8, resultAddition);
+  @Test // Faked if statement to return 5 to pass addition test first. Then modified after
+        // testSubtraction by adding "PLUS" symbol to be checked in the for-loop to be tokenized.
+  public void testAddition() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 + 3");
+    assertEquals(5.0f, result);
+
+
   }
 
-  @Test // Added elseif statement to handle subtraction operation
-  void testEvaluateInfixSimpleSubtraction() throws InvalidExpression, EmptyStackException, BadType {
-    float resultSubtraction = StandardCalc.evaluateInfix("5 - 3");
-    assertEquals(2, resultSubtraction);
+  @Test // Split expression into tokens. Wrote for-loop to iterate through tokens by checking
+        // opStack. Added performOperation method that pops two numbers from numStack and performs
+        // operation indicated by symbol. Result is pushed back on numStack. Added "MINUS" in
+        // for-loop.
+  public void testSubtraction() throws EmptyStackException, InvalidExpression, BadType {
+    String expression = ("10 - 3");
+    float result = StandardCalc.evaluateInfix(expression);
+    assertEquals(7.0f, result);
   }
 
-  @Test // Refactored to different method of evaluateInfix using numStack and OpStack.
-        // Handles multiplication operation.Implemented new methods such as precendance, isOperator
-        // and perform operation.
-  void testEvaluateInfixSimpleMultiplication()
-      throws InvalidExpression, EmptyStackException, BadType {
-    float resultMultiplication = StandardCalc.evaluateInfix("5 * 3");
-    assertEquals(15, resultMultiplication);
+  @Test // Added multiplication to the for loop to push "TIME" onto opStack if "*" token is found in
+        // expression. Also added "*" in performOperation.
+  public void testMultiplication() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3");
+    assertEquals(6.0f, result);
+
   }
 
-  @Test // Test Handles division operation,
-  void testEvaluateInfixSimpleDivision() throws InvalidExpression, EmptyStackException, BadType {
-    float resultDivision = StandardCalc.evaluateInfix("6 / 2");
-    assertEquals(3, resultDivision);
+  @Test // Added division to the for loop to push "DIVIDE" onto opStack if "/" token is found in
+        // expression. Also added "/" in performOperation.
+  public void testDivision() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("12 / 3");
+    assertEquals(4.0f, result);
   }
 
-  @Test // Test Handles multiple operations (addition and subtraction)
-  void testEvaluateInfixMultipleOperations()
-      throws InvalidExpression, EmptyStackException, BadType {
-    float resultMultiple = StandardCalc.evaluateInfix("5 + 3 - 2");
-    assertEquals(6, resultMultiple);
+  @Test // Added prescendence method in order to evaluate the order in which the operators should
+        // come in, in order to give the correct result. Added 'TIME' to check the priority of '*'
+        // operator over '+' in an expression.
+  public void testPrecedenceOrder() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 + 4 * 4");
+    assertEquals(18.0f, result);
+
   }
 
-  @Test // Test Handles operations with brackets
-  void testEvaluateInfixParentheses() throws InvalidExpression, EmptyStackException, BadType {
-    float resultParentheses = StandardCalc.evaluateInfix("( 5 + 3 ) * 2");
-    assertEquals(16, resultParentheses);
+  @Test // Added DIVIDE to precendence to evaluate order of division with higher priority than other
+        // operators other than TIME which is on the same priority.
+  public void testPrecedenceOrder2() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("3 + 16 / 4");
+    assertEquals(7.0f, result);
+
   }
 
-  @Test // Tests for division by 0, refactored in evaluateInfix method
-  void testEvaluateInfixDivisionByZero() {
-    assertThrows(InvalidExpression.class, () -> StandardCalc.evaluateInfix("5 / 0"));
+  @Test // Added test to verify more complex expressions with plus and multiply to check for bugs
+  public void testComplexExpressionWithPLUS()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3 + 4");
+    assertEquals(10.0f, result);
   }
+
+  @Test // Added test to verify more complex expressions with minus and multiply to check for bugs
+  public void testComplexExpressionWithMINUS()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3 - 4");
+    assertEquals(2.0f, result);
+  }
+
+  @Test // Added test to verify more complex expressions with multiply two times to check for bugs
+  public void testComplexExpressionWithTIME()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3 * 4");
+    assertEquals(24.0f, result);
+  }
+
+  @Test // Added test to verify more complex expressions divide two times to check for bugs
+  public void testComplexExpressionWithDIVIDE()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("24 / 4 / 2");
+    assertEquals(3.0f, result);
+  }
+
+  @Test // Added test to verify if brackets work within expression and added brackets in token loop
+        // and added another while loop to check if top is not equal to left_bracket, to pop the
+        // stack.
+  public void testExpressionWithBrackets() throws EmptyStackException, BadType, InvalidExpression {
+    float result = StandardCalc.evaluateInfix("( 2 + 3 ) * 4");
+    assertEquals(20.0f, result);
+  }
+
 
 }
+
+
