@@ -65,8 +65,33 @@ public class TestStandardCalc {
 
   }
 
+  @Test // Added test to verify more complex expressions with plus and multiply to check for bugs
+  public void testComplexExpressionWithPLUS()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3 + 4");
+    assertEquals(10.0f, result);
+  }
 
+  @Test // Added test to verify more complex expressions with minus and multiply to check for bugs
+  public void testComplexExpressionWithMINUS()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3 - 4");
+    assertEquals(2.0f, result);
+  }
 
+  @Test // Added test to verify more complex expressions with multiply two times to check for bugs
+  public void testEvaluateComplexExpressionWithTIME()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3 * 4");
+    assertEquals(24.0f, result);
+  }
+  
+  @Test // Added test to verify more complex expressions divide two times to check for bugs
+  public void testEvaluateComplexExpressionWithDIVIDE()
+      throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("24 / 4 / 2");
+    assertEquals(3.0f, result);
+  }
 }
 
 
