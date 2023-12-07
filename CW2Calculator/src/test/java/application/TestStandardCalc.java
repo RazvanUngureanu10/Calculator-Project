@@ -25,12 +25,23 @@ public class TestStandardCalc {
 
   @Test // Split expression into tokens. Wrote for-loop to iterate through tokens by checking
         // opStack. Added performOperation method that pops two numbers from numStack and performs
-        // operation indicated by symbol. Result is pushed back on numStack. Added "MINUS" in for-loop.
-  public void testSubtraction() throws InvalidExpression, BadType, EmptyStackException {
+        // operation indicated by symbol. Result is pushed back on numStack. Added "MINUS" in
+        // for-loop.
+  public void testSubtraction() throws EmptyStackException, InvalidExpression, BadType {
     String expression = ("10 - 3");
     float result = StandardCalc.evaluateInfix(expression);
     assertEquals(7.0f, result);
   }
-  
-  
+
+  @Test // Added multiplication to the for loop to push "TIME" onto opStack if "*" token is found in
+        // expression. Also added "*" in performOperation.
+  public void testMultiplication() throws EmptyStackException, InvalidExpression, BadType {
+    float result = StandardCalc.evaluateInfix("2 * 3");
+    assertEquals(6.0f, result);
+
+  }
+
+
+
 }
+

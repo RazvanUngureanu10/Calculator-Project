@@ -21,9 +21,13 @@ public class StandardCalc {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.MINUS);
-      }
+      } else if (token.equals("*")) {
+        while (!opStack.isEmpty() && opStack.top() != Symbol.TIME) {
+          performOperation(numStack, opStack.pop());
+        }
+        opStack.push(Symbol.TIME);
 
-      else {
+      } else {
         try {
           float value = Float.parseFloat(token);
           numStack.push(value);
@@ -40,6 +44,7 @@ public class StandardCalc {
 
   }
 
+
   private static void performOperation(NumStack numStack, Symbol symbol)
       throws InvalidExpression, EmptyStackException, BadType {
 
@@ -52,6 +57,9 @@ public class StandardCalc {
         break;
       case MINUS:
         numStack.push(a - b);
+        break;
+      case TIME:
+        numStack.push(a * b);
         break;
       default:
         throw new InvalidExpression("Invalid symbol encountered");
