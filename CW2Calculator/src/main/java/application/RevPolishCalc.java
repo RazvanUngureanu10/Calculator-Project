@@ -33,9 +33,12 @@ public class RevPolishCalc {
         return Symbol.MINUS;
       case "*":
         return Symbol.TIME;
-    }
+      case "/":
+        return Symbol.DIVIDE;
 
-    return null;
+      default:
+        return null;
+    }
   }
 
   private static void performOperation(NumStack numStack, Symbol symbol)
@@ -52,9 +55,15 @@ public class RevPolishCalc {
         break;
       case TIME:
         numStack.push(a * b);
+        break;
+      case DIVIDE:
+        if (b == 0) {
+          throw new ArithmeticException("Cannot divide by 0");
+        }
+        numStack.push(a / b);
+        break;
       default:
         break;
-
     }
   }
 }

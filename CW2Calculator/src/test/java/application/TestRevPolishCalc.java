@@ -30,8 +30,18 @@ public class TestRevPolishCalc {
   @Test // Added case "*" for getSymbol and case "TIME" in perform operation in order to pass.
   public void testMultiplication() throws BadType, EmptyStackException {
     float result = RevPolishCalc.evaluatePostfix("5 3 *");
-    assertEquals(15.0f, result); 
+    assertEquals(15.0f, result);
   }
+
+  @Test // Added case "/" for getSymbol and case "DIVIDE" in perform operation. Also needed to add
+        // an if statement for non divisible by 0 to pass test as it was making multiplication test fail before
+        // without it.
+  public void testDivision() throws BadType, EmptyStackException {
+    float result = RevPolishCalc.evaluatePostfix("15 3 /");
+    assertEquals(5.0f, result);
+  }
+  
+  
 
 
 
