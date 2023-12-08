@@ -16,14 +16,24 @@ public class TestRevPolishCalc {
   @Test // Faked a return 8 outside if statement to pass the test after test 1.
   public void testAddition() throws BadType, EmptyStackException {
     float result = RevPolishCalc.evaluatePostfix("5 3 +");
-    assertEquals(8.0f, result); // Expects the result to be 8.0 for "5 3 +" expression
+    assertEquals(8.0f, result);
   }
 
-  @Test
+  @Test // Implemented token loop where expression is split into tokens, and loop iterates
+        // through the tokens. It checks with parsefloat if token is numeric or an operator using
+        // 'NumberFormatException'. Added return."
   public void testSubtraction() throws BadType, EmptyStackException {
     float result = RevPolishCalc.evaluatePostfix("7 3 -");
-    assertEquals(4.0f, result); // Expects the result to be 4.0 for "7 3 -" expression
+    assertEquals(4.0f, result);
   }
+
+  @Test // Added case "*" for getSymbol and case "TIME" in perform operation in order to pass.
+  public void testMultiplication() throws BadType, EmptyStackException {
+    float result = RevPolishCalc.evaluatePostfix("5 3 *");
+    assertEquals(15.0f, result); 
+  }
+
+
 
 }
 

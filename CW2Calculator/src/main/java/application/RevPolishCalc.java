@@ -31,8 +31,10 @@ public class RevPolishCalc {
         return Symbol.PLUS;
       case "-":
         return Symbol.MINUS;
+      case "*":
+        return Symbol.TIME;
     }
-    
+
     return null;
   }
 
@@ -47,6 +49,9 @@ public class RevPolishCalc {
         break;
       case MINUS:
         numStack.push(a - b);
+        break;
+      case TIME:
+        numStack.push(a * b);
       default:
         break;
 
