@@ -10,6 +10,7 @@ public class CalcTestTemp {
       testOpStack();
       testStrStack();
       testStandardCalc();
+      testRevPolishCalc();
     }
 
     private static void testNumStack() {
@@ -50,6 +51,16 @@ public class CalcTestTemp {
       try {
         float result = StandardCalc.evaluateInfix(infixExpression);
         System.out.println("Result of infix expression: " + result);
+      } catch (EmptyStackException | BadType e) {
+        e.printStackTrace();
+      }
+    }
+
+    private static void testRevPolishCalc() throws InvalidExpression {
+      String reversePolishExpression = "5 6 7 + * 2 -";
+      try {
+        float result = RevPolishCalc.evaluatePostfix(reversePolishExpression);
+        System.out.println("Result of reverse Polish expression: " + result);
       } catch (EmptyStackException | BadType e) {
         e.printStackTrace();
       }

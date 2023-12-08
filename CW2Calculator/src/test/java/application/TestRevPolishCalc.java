@@ -1,6 +1,7 @@
 package application;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.EmptyStackException;
 import org.junit.jupiter.api.Test;
 
@@ -34,16 +35,26 @@ public class TestRevPolishCalc {
   }
 
   @Test // Added case "/" for getSymbol and case "DIVIDE" in perform operation. Also needed to add
-        // an if statement for non divisible by 0 to pass test as it was making multiplication test fail before
+        // an if statement for non divisible by 0 to pass test as it was making multiplication test
+        // fail before
         // without it.
   public void testDivision() throws BadType, EmptyStackException {
     float result = RevPolishCalc.evaluatePostfix("15 3 /");
     assertEquals(5.0f, result);
   }
-  
-  
 
+  @Test // Added test to check if division by 0 if statement is working in order to prevent it.
+  public void testDivisionByZero() {
+    assertThrows(ArithmeticException.class, () -> {
+      RevPolishCalc.evaluatePostfix("5 0 /");
+    });
+  }
 
-
+  @Test // Added test for complex postfix expression is functioning well and gives the desired output.
+  public void testComplexPostfixEvaluation() throws BadType, EmptyStackException {
+    float result = RevPolishCalc.evaluatePostfix("5 6 7 + * 2 -");
+    assertEquals(63.0f, result);
+  }
 }
+
 
