@@ -12,4 +12,18 @@ public class TestRevPolishCalc {
     assertEquals(0.0f, result);
 
   }
+
+  @Test // Faked a return 8 outside if statement to pass the test after test 1.
+  public void testAddition() throws BadType, EmptyStackException {
+    float result = RevPolishCalc.evaluatePostfix("5 3 +");
+    assertEquals(8.0f, result); // Expects the result to be 8.0 for "5 3 +" expression
+  }
+
+  @Test
+  public void testSubtraction() throws BadType, EmptyStackException {
+    float result = RevPolishCalc.evaluatePostfix("7 3 -");
+    assertEquals(4.0f, result); // Expects the result to be 4.0 for "7 3 -" expression
+  }
+
 }
+
