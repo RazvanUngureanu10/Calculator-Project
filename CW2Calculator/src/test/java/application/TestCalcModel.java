@@ -13,7 +13,7 @@ class TestCalcModel {
   }
 
   @Test // Test checks if the model evaluates the expression correctly. Faked 12.0f.
-  public void testEvaluateInfixAddition() throws InvalidExpression, EmptyStackException, BadType {
+  public void testInfixAddition() throws InvalidExpression, EmptyStackException, BadType {
     CalcModel model = new CalcModel();
     String expression = "5 + 7";
     float result = model.evaluate(expression, true);
@@ -23,7 +23,7 @@ class TestCalcModel {
   @Test // Test checks if the model evaluates a different expression correctly using '-'. Changed
         // faked
         // value from last test and implemented real values being returned for infix expressions.
-  public void testEvaluateInfixSubtraction()
+  public void testInfixSubtraction()
       throws InvalidExpression, EmptyStackException, BadType {
     CalcModel model = new CalcModel();
     String expression = "10 - 3";
@@ -33,7 +33,7 @@ class TestCalcModel {
 
   @Test // Test checks if the model evaluates the postfix expression with addition correctly. Faked
         // 8.0f.
-  public void testEvaluatePostfixAddition() throws EmptyStackException, InvalidExpression, BadType {
+  public void testPostfixAddition() throws EmptyStackException, InvalidExpression, BadType {
     CalcModel model = new CalcModel();
     String expression = "5 3 +";
     float result = model.evaluate(expression, false);
@@ -43,12 +43,29 @@ class TestCalcModel {
   @Test // Test checks if subtraction also works for postfix to evaluate. Changed faked value from
         // before to return actual evaluation of postfix expression using RevPolishCalc evaluation
         // methods.
-  public void testEvaluatePostfixSubtraction()
+  public void testPostfixSubtraction()
       throws EmptyStackException, InvalidExpression, BadType {
     CalcModel model = new CalcModel();
     String expression = "5 3 -";
     float result = model.evaluate(expression, false);
     assertEquals(2.0f, result);
+  }
+
+  @Test // Test to check if evaluation works correctly on harder infix expressions.
+  public void testHarderInfixExpression()
+      throws EmptyStackException, InvalidExpression, BadType {
+    CalcModel model = new CalcModel();
+    String expression = "( 4 + 2 ) * 2 - 6 / 2";
+    float result = model.evaluate(expression, true);
+    assertEquals(9.0f, result);
+  }
+
+  @Test // Test to check if evaluation works correctly on harder postfix expressions.
+  public void testHarderPostfixExpression() throws EmptyStackException, InvalidExpression, BadType {
+    CalcModel model = new CalcModel();
+    String expression = "5 3 + 6 * 2 / 4 -";
+    float result = model.evaluate(expression, false);
+    assertEquals(20.0f, result);
   }
 
 
