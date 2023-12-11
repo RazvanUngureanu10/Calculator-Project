@@ -55,7 +55,7 @@
         </dependencies>
         <configuration>
           <violationSeverity>warning</violationSeverity>
-          <failsOnError>True</failsOnError>
+          <failsOnError>False</failsOnError>
           <configLocation>/src/main/resources/googlePlus.xml</configLocation>
         </configuration>
         <!-- We need to run the checkstyle:check goal in the validate

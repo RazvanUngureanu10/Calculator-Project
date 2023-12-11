@@ -1,7 +1,9 @@
 package application;
 
 /**
- * @author Raz An enumeration containing STRING, NUMBER, SYMBOL, INVALID.
+ * An enumeration containing STRING, NUMBER, SYMBOL, INVALID.
+ * 
+ * @author Razvan
  */
 public enum Type {
   STRING, NUMBER, SYMBOL, INVALID

@@ -5,12 +5,12 @@ package application;
  * that is the part the user interfaces with.
  */
 public class CalcController {
-  private CalcModel myModel;
-  private ViewInterface myView;
+  // private CalcModel myModel;
+  // private ViewInterface myView;
 
-  private void handleCalculation() {}
+  // private void handleCalculation() {}
 
-  private void handleTypeChange() {}
+  // private void handleTypeChange() {}
 
   CalcController(CalcModel model, ViewInterface view) {}
 }

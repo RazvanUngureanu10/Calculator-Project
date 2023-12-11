@@ -1,11 +1,10 @@
 package application;
 
 /**
+ * Exception class representing a type error. This is BadType is thrown when an attempt is
+ * incompatible.
+ *  
  * @author Razvan
- * 
- *         Exception class representing a type error. This is BadType is thrown when an attempt is
- *         incompatible.
- * 
  */
 public class BadType extends Exception {
   /**

@@ -1,8 +1,9 @@
 package application;
 
 /**
- * @author Razvan Represents entry in the calculator which contains a float number, a symbol, a
- *         string and a type.
+ * Represents entry in the calculator which contains a float number, a symbol, a string and a type.
+ * 
+ * @author Razvan
  */
 public class Entry {
   private float number; // Value associated with entry.

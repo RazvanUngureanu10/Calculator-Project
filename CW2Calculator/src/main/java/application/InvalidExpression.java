@@ -6,6 +6,11 @@ package application;
 
 public class InvalidExpression extends Exception {
 
+  /**
+   * Serial version.
+   */
+  private static final long serialVersionUID = 1L;
+
   public InvalidExpression(String message) {
     super(message);
   }

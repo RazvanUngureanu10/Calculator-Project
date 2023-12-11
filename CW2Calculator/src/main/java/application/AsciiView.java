@@ -9,7 +9,7 @@ import java.util.function.Consumer;
  */
 public class AsciiView implements ViewInterface {
   // The current question that the calculator must solve: entered like ?3*(5+4)
-  private String question;
+  // private String question;
 
   // This method will be injected so we can ask the controller to calculate
   Runnable doCalculation = null;

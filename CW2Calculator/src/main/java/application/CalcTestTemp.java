@@ -2,9 +2,26 @@ package application;
 
 import java.util.EmptyStackException;
 
+/**
+ * The CalcTestTemp class contains test cases for various functionalities of the calculator such as
+ * methods to test stack operations and tests for different types of evaluation.
+ * 
+ * @author Razvan
+ */
 public class CalcTestTemp {
+  /**
+   * The TestCalculator class contains methods to perform specific tests on calculator
+   * functionalities.
+   */
   public static class TestCalculator {
 
+    /**
+     * Runs various tests to check different stack operations and evaluation methods.
+     *
+     * @param args Command-line arguments.
+     * @throws InvalidExpression If there is a problem with the expression evaluation during
+     *         tests.
+     */
     public static void main(String[] args) throws InvalidExpression {
       testNumStack();
       testOpStack();

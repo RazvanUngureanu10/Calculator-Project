@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.EmptyStackException;
 
 /**
- * @author Razvan Stack2 is a stack implementation using ArrayList to store elements inside of it.
+ * Stack2 is a stack implementation using ArrayList to store elements inside of it.
+ * 
+ * @author Razvan
  */
 public class Stack2 { // Stack implementation which takes ArrayList<Entry> and size as fields.
   private ArrayList<Entry> entries;
@@ -29,10 +31,11 @@ public class Stack2 { // Stack implementation which takes ArrayList<Entry> and s
   }
 
   /**
-   * @author dave
+   * Pushes an entry onto the stack.
    * 
-   *         Pushes an entry onto the stack.
    * @param entry The Entry to be pushed onto the stack.
+   * 
+   * @author dave
    * 
    */
   public void push(Entry entry) { // Take an entry and pushes it onto the stack.
