@@ -13,21 +13,24 @@ class TestCalcModel {
   }
 
   @Test // Checks if the model evaluates the expression correctly. Faked 12.0f.
-  public void testEvaluateSimpleInfixAddition() throws InvalidExpression, EmptyStackException, BadType { 
+  public void testEvaluateInfixAddition()
+      throws InvalidExpression, EmptyStackException, BadType {
     CalcModel model = new CalcModel();
     String expression = "5 + 7";
     float result = model.evaluate(expression, true);
     assertEquals(12.0f, result);
   }
-  
-  @Test
-  public void testEvaluateSimpleInfixSubtraction() throws InvalidExpression, EmptyStackException, BadType {
-      CalcModel model = new CalcModel();
-      String expression = "10 - 3";
-      float result = model.evaluate(expression, true);
-      assertEquals(7.0f, result);
+
+  @Test // Checks if the model evaluates a different expression correctly using '-'. Changed faked
+        // value from last test and implemented real values being returned for infix expressions.
+  public void testEvaluateInfixSubtraction()
+      throws InvalidExpression, EmptyStackException, BadType {
+    CalcModel model = new CalcModel();
+    String expression = "10 - 3";
+    float result = model.evaluate(expression, true);
+    assertEquals(7.0f, result);
   }
-  
-  
+
+
 
 }
