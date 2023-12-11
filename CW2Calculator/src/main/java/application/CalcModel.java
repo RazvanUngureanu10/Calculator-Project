@@ -12,7 +12,8 @@ public class CalcModel implements Calculator {
       throws InvalidExpression, EmptyStackException, BadType {
     if (infix) {
       return StandardCalc.evaluateInfix(expression);
+    } else {
+      return RevPolishCalc.evaluatePostfix(expression);
     }
-    return 0.0f;
   }
 }
