@@ -1,5 +1,7 @@
 package application;
 
+import java.util.EmptyStackException;
+
 /**
  * A calculator capable of decoding a String as an arithmetic expression and evaluating the answer.
  */
@@ -16,6 +18,8 @@ public interface Calculator {
    * @param infix how to evaluate the question: true means infix, false means reverse polish
    * @return the calculated value
    * @throws InvalidExpression when the expression cannot be evaluated
+   * @throws BadType 
+   * @throws EmptyStackException 
    */
-  public float evaluate(String expression, Boolean infix) throws InvalidExpression;
+  public float evaluate(String expression, Boolean infix) throws InvalidExpression, EmptyStackException, BadType;
 }
