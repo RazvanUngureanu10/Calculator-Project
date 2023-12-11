@@ -2,7 +2,22 @@ package application;
 
 import java.util.EmptyStackException;
 
+/**
+ * The StandardCalc class provides methods to evaluate math expressions using infix notation by
+ * using stack operations.
+ * 
+ * @author Razvan
+ */
 public class StandardCalc {
+  /**
+   * Evaluates an infix expression and returns the result.
+   * 
+   * @param expression The infix expression to be evaluated.
+   * @return The result of the evaluated expression.
+   * @throws InvalidExpression When given expression is not valid to be evaluated.
+   * @throws EmptyStackException If tried to pop from an empty stack during evaluation.
+   * @throws BadType If there's a type issue during evaluation.
+   */
   public static float evaluateInfix(String expression)
       throws InvalidExpression, EmptyStackException, BadType {
     NumStack numStack = new NumStack();

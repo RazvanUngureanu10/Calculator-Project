@@ -18,8 +18,10 @@ public interface Calculator {
    * @param infix how to evaluate the question: true means infix, false means reverse polish
    * @return the calculated value
    * @throws InvalidExpression when the expression cannot be evaluated
-   * @throws BadType 
-   * @throws EmptyStackException 
+   * @throws BadType If there is a type problem during evaluation.
+   * @throws EmptyStackException If there is an attempt to pop from an empty stack during
+   *         evaluation.
    */
-  public float evaluate(String expression, Boolean infix) throws InvalidExpression, EmptyStackException, BadType;
+  public float evaluate(String expression, Boolean infix)
+      throws InvalidExpression, EmptyStackException, BadType;
 }

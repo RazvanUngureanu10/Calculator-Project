@@ -2,8 +2,22 @@ package application;
 
 import java.util.EmptyStackException;
 
+/**
+ * The RevPolishCalc class provides methods to evaluate math expressions using postfix notation by
+ * using stack operations.
+ * 
+ * @author Razvan
+ */
 public class RevPolishCalc {
 
+  /**
+   * Evaluates a postfix expression and returns the result.
+   *
+   * @param expression The postfix expression to be evaluated.
+   * @return The result of the evaluated expression.
+   * @throws BadType If there's a type issue during the evaluation.
+   * @throws EmptyStackException If attempts to pop from an empty stack during evaluation.
+   */
   public static float evaluatePostfix(String expression) throws BadType, EmptyStackException {
     if (expression.isEmpty()) {
       return 0.0f;
