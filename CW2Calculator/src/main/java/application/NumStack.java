@@ -10,14 +10,22 @@ import java.util.EmptyStackException;
  */
 public class NumStack {
 
-  private Stack2 numStack; // test1
+  private Stack2 numStack; // Contained stack for float numbers
 
+  /**
+   * Constructs a NumStack object by initialising the contained stack.
+   */
   public NumStack() {
-    this.numStack = new Stack2(); // test1
+    this.numStack = new Stack2(); // Initialises internal stack
   }
 
+  /**
+   * Retrieves the size of the number stack.
+   * 
+   * @return The size of the number stack.
+   */
   public int size() {
-    return numStack.size(); // test1
+    return numStack.size(); // Returns the size of the internal stack
   }
 
   /**
@@ -25,9 +33,9 @@ public class NumStack {
    *
    * @param value The float value to be pushed onto the stack.
    */
-  public void push(float value) { // test2
+  public void push(float value) { 
     Entry entry = new Entry(value);
-    numStack.push(entry);
+    numStack.push(entry); // Pushes a new entry onto the stack
 
   }
 
@@ -38,12 +46,12 @@ public class NumStack {
    * @throws EmptyStackException If the stack is empty when trying to get top element.
    * @throws BadType If there's a type problem while getting top element.
    */
-  public float top() throws EmptyStackException, BadType { // test4
+  public float top() throws EmptyStackException, BadType { 
     if (numStack.size() == 0) {
-      throw new EmptyStackException(); // test5
+      throw new EmptyStackException(); // Throws an exception if stack is empty
     }
-    Entry entry = numStack.top(); // test 6
-    return entry.getValue(); // faked 5.5 to return for test to push 5 entries.
+    Entry entry = numStack.top(); 
+    return entry.getValue(); // Returns the top float value of the stack
   }
 
   /**
@@ -55,10 +63,10 @@ public class NumStack {
    */
   public float pop() throws EmptyStackException, BadType {
     if (numStack.size() == 0) {
-      throw new EmptyStackException(); // test 7
+      throw new EmptyStackException(); // Throws an exception if the stack is empty
     }
     Entry entry = numStack.pop();
-    return entry.getValue(); // faked return float 10.5, then changed to return real get value
+    return entry.getValue(); // Removes and returns the top float value from the stack
 
   }
 

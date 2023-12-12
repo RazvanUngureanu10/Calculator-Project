@@ -32,6 +32,11 @@
       <version>13</version>
 
     </dependency>
+    <dependency>
+    	<groupId>uk.ac.rhul.cs2800</groupId>
+    	<artifactId>CW</artifactId>
+    	<version>0.0.1-SNAPSHOT</version>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
@@ -55,7 +60,7 @@
         </dependencies>
         <configuration>
           <violationSeverity>warning</violationSeverity>
-          <failsOnError>False</failsOnError>
+          <failsOnError>True</failsOnError>
           <configLocation>/src/main/resources/googlePlus.xml</configLocation>
         </configuration>
         <!-- We need to run the checkstyle:check goal in the validate
