@@ -19,13 +19,11 @@ public class CalcTestTemp {
      * Runs various tests to check different stack operations and evaluation methods.
      *
      * @param args Command-line arguments.
-     * @throws InvalidExpression If there is a problem with the expression evaluation during
-     *         tests.
+     * @throws InvalidExpression If there is a problem with the expression evaluation during tests.
      */
     public static void main(String[] args) throws InvalidExpression {
       testNumStack();
       testOpStack();
-      testStrStack();
       testStandardCalc();
       testRevPolishCalc();
     }
@@ -47,17 +45,6 @@ public class CalcTestTemp {
         opStack.push(Symbol.MINUS);
         System.out.println("Top value in OpStack: " + opStack.top());
         System.out.println("Popped value from OpStack: " + opStack.pop());
-      } catch (EmptyStackException | BadType e) {
-        e.printStackTrace();
-      }
-    }
-
-    private static void testStrStack() {
-      StrStack strStack = new StrStack();
-      try {
-        strStack.push("World");
-        System.out.println("Top value in StrStack: " + strStack.top());
-        System.out.println("Popped value from StrStack: " + strStack.pop());
       } catch (EmptyStackException | BadType e) {
         e.printStackTrace();
       }
