@@ -10,14 +10,22 @@ import java.util.EmptyStackException;
  */
 public class OpStack {
 
-  private Stack2 opStack;
+  private Stack2 opStack; // Stack for managing symbol elements
 
-  public OpStack() { // test 2
-    this.opStack = new Stack2();
+  /**
+   * Constructs OpStack object by initialising the internal stack.
+   */
+  public OpStack() { 
+    this.opStack = new Stack2(); // Initialises the internal stack
   }
 
-  public int size() { // test 1
-    return opStack.size(); // test 2, changed to return opstack size instead of a fake 0
+  /**
+   * Retrieves the size of the symbol stack.
+   * 
+   * @return The size of the symbol stack.
+   */
+  public int size() { 
+    return opStack.size(); // Returns the size of the symbol stack
   }
 
   /**
@@ -26,8 +34,8 @@ public class OpStack {
    * @param symbol The symbol to be pushed onto the stack.
    */
   public void push(Symbol symbol) {
-    Entry entry = new Entry(symbol); // test 2,3
-    opStack.push(entry);
+    Entry entry = new Entry(symbol); // Creates a new entry for the symbol
+    opStack.push(entry); // Pushes the symbol onto the stack
 
   }
 
@@ -41,10 +49,10 @@ public class OpStack {
    */
   public Symbol top() throws EmptyStackException, BadType {
     if (opStack.size() == 0) {
-      throw new EmptyStackException();
+      throw new EmptyStackException(); // Throws an exception if the stack is empty
     }
-    Entry entry = opStack.top(); // fake minus return as symbol for test
-    return entry.getSymbol();
+    Entry entry = opStack.top(); // Gets the top entry
+    return entry.getSymbol(); // Returns the symbol from the top of the stack
   }
 
   /**
@@ -56,16 +64,21 @@ public class OpStack {
    */
   public Symbol pop() throws EmptyStackException, BadType {
     if (opStack.size() == 0) {
-      throw new EmptyStackException();
+      throw new EmptyStackException(); // Throws an exception if stack is empty
     }
-    Entry entry = opStack.pop();
-    return entry.getSymbol();
+    Entry entry = opStack.pop(); // Removes the top entry
+    return entry.getSymbol(); // Returns the symbol removed from the top of the stack
 
 
   }
 
+  /**
+   * Checks if the symbol stack is empty using boolean.
+   * 
+   * @return True if the symbol stack is empty, otherwise false.
+   */
   public boolean isEmpty() {
-    return opStack.size() == 0;
+    return opStack.size() == 0; // Checks if symbol stack is empty
 
   }
 }

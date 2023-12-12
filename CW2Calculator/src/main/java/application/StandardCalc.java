@@ -20,18 +20,23 @@ public class StandardCalc {
    */
   public static float evaluateInfix(String expression)
       throws InvalidExpression, EmptyStackException, BadType {
-    NumStack numStack = new NumStack();
-    OpStack opStack = new OpStack();
+    NumStack numStack = new NumStack(); // Stack for numbers
+    OpStack opStack = new OpStack(); // Stack for operators
 
 
     String[] tokens = expression.split("\\s+");
 
     for (String token : tokens) {
+      // Handles different tokens in the expression
       if (token.equals("+")) {
         while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.PLUS);
+        /*
+         * Performed addition operation (same for all symbol methods below but with a different
+         * operator)
+         */
       } else if (token.equals("-")) {
         while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
           performOperation(numStack, opStack.pop());
@@ -47,9 +52,9 @@ public class StandardCalc {
           performOperation(numStack, opStack.pop());
         }
         opStack.push(Symbol.DIVIDE);
-      } else if (token.equals("(")) {
+      } else if (token.equals("(")) { // Handles left bracket
         opStack.push(Symbol.LEFT_BRACKET);
-      } else if (token.equals(")")) {
+      } else if (token.equals(")")) { // Handles right bracket
         while (!opStack.isEmpty() && opStack.top() != Symbol.LEFT_BRACKET) {
           performOperation(numStack, opStack.pop());
         }
@@ -60,6 +65,7 @@ public class StandardCalc {
         }
       } else {
         try {
+          // Push numbers onto the number stack
           float value = Float.parseFloat(token);
           numStack.push(value);
         } catch (NumberFormatException e) {
@@ -71,16 +77,16 @@ public class StandardCalc {
       Symbol symbol = opStack.pop();
       performOperation(numStack, symbol);
     }
-    return numStack.pop();
+    return numStack.pop(); // Return the final result after evaluating
 
   }
 
 
   private static int precendence(Symbol symbol) {
     if (symbol == Symbol.TIME || symbol == Symbol.DIVIDE) {
-      return 2;
+      return 2; // Multiply and Divide have higher precendence
     } else if (symbol == Symbol.PLUS || symbol == Symbol.MINUS) {
-      return 1;
+      return 1; // Addition and subtraction have lower precendece   
     }
     return 0;
   }
@@ -90,24 +96,24 @@ public class StandardCalc {
   private static void performOperation(NumStack numStack, Symbol symbol)
       throws InvalidExpression, EmptyStackException, BadType {
 
-    float b = numStack.pop();
-    float a = numStack.pop();
+    float b = numStack.pop(); // Retrieves the second operand
+    float a = numStack.pop(); // Retrieves the first operand
 
     switch (symbol) {
       case PLUS:
-        numStack.push(a + b);
+        numStack.push(a + b); // Perform addition
         break;
       case MINUS:
-        numStack.push(a - b);
+        numStack.push(a - b); // Perform subtraction
         break;
       case TIME:
-        numStack.push(a * b);
+        numStack.push(a * b); // Perform Multiplication
         break;
       case DIVIDE:
-        numStack.push(a / b);
+        numStack.push(a / b); // Perform Divison
         break;
       default:
-        throw new InvalidExpression("Invalid symbol encountered");
+        throw new InvalidExpression("Invalid symbol encountered"); // Handle invalid symbols
 
 
 

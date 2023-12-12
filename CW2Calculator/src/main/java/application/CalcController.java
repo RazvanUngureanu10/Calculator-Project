@@ -10,6 +10,13 @@ public class CalcController {
   private CalcModel myModel;
   private ViewInterface myView;
 
+  /**
+   * Constructs a new CalcController with a provided model and view. Sets up observation for
+   * calculation and type change events in the view.
+   * 
+   * @param model The calculator model used to evaluate.
+   * @param view The view interface that represents what the calculator shows/displays.
+   */
   public CalcController(CalcModel model, ViewInterface view) {
     this.myModel = model;
     this.myView = view;
@@ -18,6 +25,11 @@ public class CalcController {
     this.myView.addTypeObserver(this::handleTypeChange);
   }
 
+  /**
+   * Handles the calculation event triggered from the view. Evaluates expression written in view
+   * using model and updates the view with the new evaluated result.
+   * 
+   */
   private void handleCalculation() {
     String expression = myView.getExpression();
     if (expression != null && !expression.isEmpty()) {
@@ -40,6 +52,12 @@ public class CalcController {
     }
   }
 
+  /**
+   * Handles the type change even triggered from view.
+   * Updates the current operation type in model.
+   * 
+   * @param type The new operation type selected.
+   */
   private void handleTypeChange(OpType type) {
     myModel.setCurrentOpType(type);
   }
