@@ -1,0 +1,287 @@
+<mxfile host="app.diagrams.net" modified="2023-12-12T05:56:24.262Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36" etag="Hf5nFI9isYA7HltHQo-o" version="22.1.7" type="device">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Page-1">
+    <mxGraphModel dx="1834" dy="758" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="400" pageHeight="370" background="#FF3333" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-13" value="&lt;p style=&quot;line-height: 0%;&quot;&gt;&lt;font style=&quot;font-size: 20px;&quot;&gt;Controller&lt;/font&gt;&lt;/p&gt;" style="swimlane;whiteSpace=wrap;html=1;swimlaneFillColor=#99FFFF;rounded=1;startSize=30;fillColor=#99FFFF;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="-160" y="670" width="460" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-0" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&lt;font color=&quot;#000000&quot;&gt;&amp;lt;&amp;lt;controller&amp;gt;&amp;gt;&lt;/font&gt;&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&lt;b&gt;&lt;font color=&quot;#000000&quot;&gt;application:CalcController&lt;/font&gt;&lt;/b&gt;&lt;/i&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;font color=&quot;#000000&quot;&gt;- myModel: CalcModel&lt;br&gt;- myView : ViewInterface&lt;/font&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;font color=&quot;#000000&quot;&gt;- handleCalculation(): void&lt;/font&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;font color=&quot;#000000&quot;&gt;- handleTypeChange(type: OpType):&lt;/font&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;font color=&quot;#000000&quot;&gt;void&lt;/font&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;font color=&quot;#000000&quot;&gt;+ CalcController(model: CalcModel, view: ViewInterface): void&lt;br&gt;&lt;/font&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=default;fontColor=#ffffff;strokeColor=default;" parent="o-XdoUrNxBxSu6kzfxyW-13" vertex="1">
+          <mxGeometry x="110" y="40" width="200" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-1" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;1. Create View and Model&lt;br&gt;&lt;/font&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;2. Adds itself as an Observer to the View so that (asynchronous) changes can be observed&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="o-XdoUrNxBxSu6kzfxyW-13" vertex="1">
+          <mxGeometry x="315" y="83" width="140" height="80" as="geometry">
+            <mxPoint x="5" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-4" value="" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1.003;entryY=0.06;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.39;exitY=0.035;exitDx=0;exitDy=0;exitPerimeter=0;" parent="o-XdoUrNxBxSu6kzfxyW-13" source="o-XdoUrNxBxSu6kzfxyW-1" target="o-XdoUrNxBxSu6kzfxyW-0" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-15" value="&lt;p style=&quot;line-height: 150%;&quot;&gt;&lt;font style=&quot;font-size: 21px;&quot;&gt;View Assembly&lt;/font&gt;&lt;/p&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=1;swimlaneFillColor=#99FFFF;fillColor=#99FFFF;strokeColor=#FF3333;startSize=24;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="-260" y="160" width="590" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-14" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;application:&lt;/b&gt;&lt;b style=&quot;background-color: initial;&quot;&gt;:ViewInterface&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ getExpression(): String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ setAnswer(answer: String): void&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addCalculateObserver(f: Runnable): void&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addTypeObserver(c: Consumer&amp;lt;OpType&amp;gt;): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="o-XdoUrNxBxSu6kzfxyW-15" vertex="1">
+          <mxGeometry x="160" y="30" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;exitX=0.537;exitY=0.983;exitDx=0;exitDy=0;startArrow=block;startFill=0;exitPerimeter=0;" parent="o-XdoUrNxBxSu6kzfxyW-15" source="o-XdoUrNxBxSu6kzfxyW-14" target="o-XdoUrNxBxSu6kzfxyW-16" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="150" as="sourcePoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-16" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;view&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&lt;b&gt;application: CalcView&lt;/b&gt;&lt;/i&gt;&lt;br&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;- getExpression(): String&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- setAnswer: String answer&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="o-XdoUrNxBxSu6kzfxyW-15" vertex="1">
+          <mxGeometry x="210" y="196.25" width="190" height="92.5" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" parent="o-XdoUrNxBxSu6kzfxyW-15" source="o-XdoUrNxBxSu6kzfxyW-19" target="o-XdoUrNxBxSu6kzfxyW-16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-19" value="&lt;span style=&quot;font-size: 10px;&quot;&gt;A graphical window with buttons for Reverse Polish and Standard evaluations with an input and ouput box&lt;br&gt;&lt;/span&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="o-XdoUrNxBxSu6kzfxyW-15" vertex="1">
+          <mxGeometry x="440" y="116.25" width="130" height="87.5" as="geometry">
+            <mxPoint x="6" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="o-XdoUrNxBxSu6kzfxyW-26" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=1;entryDx=0;entryDy=0;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="o-XdoUrNxBxSu6kzfxyW-0" target="o-XdoUrNxBxSu6kzfxyW-14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-2" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Model Assembly&lt;/font&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;swimlaneFillColor=#99FFFF;fillColor=#99FFFF;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="400" y="25" width="710" height="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-3" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;model&amp;gt;&amp;gt;&lt;/i&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&lt;b&gt;application:CalcModel&lt;/b&gt;&lt;/i&gt;&lt;br&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;-currentOpType: OpType&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ evaluate(expression:String, infix: Boolean): float&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+getCurrentOpType(): OpType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+setCurrentOpType(opType: OpType): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="230" y="25" width="250" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-4" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;application:RevPolishCalc&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- numStack: numStack&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- getSymbol ( String token)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- performOperation (numStack: NumStack, symbol: Symbol): void numStack: NumStack&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ evaluatePostfix(String expression):&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="36" y="180" width="160" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-6" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;Interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;application :Calculator&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ evaluate(expr:String): float&lt;br&gt;&amp;nbsp; &amp;nbsp;throws InvalidExpression&amp;nbsp;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="245" y="230" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-7" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;application:NumStack&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- numStack: Stack2&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ push(float):void&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ pop(): float&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&amp;nbsp; &amp;nbsp;throws EmptyStack,&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;BadType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ top(): float&lt;/p&gt;&lt;p style=&quot;border-color: var(--border-color); margin: 0px 0px 0px 4px;&quot;&gt;&amp;nbsp; &amp;nbsp;throws EmptyStack,&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;BadType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+size():int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="60" y="375" width="160" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-13" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;application:Symbol&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;LEFT_BRACKET&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;RIGHT_BRACKET&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;TIME&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;DIVIDE&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;PLUS&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;MINUS&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;INVALID&lt;/u&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="480" y="610" width="190" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-14" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;application:Type&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;STRING&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;NUMBER&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;SYMBOL&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;INVALID&lt;/u&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="480" y="805" width="190" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-19" target="R3X1Znr5XBpOc86eTdo5-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-19" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Evaluates a String as a reverse Polish expression&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="50" y="94" width="140" height="56" as="geometry">
+            <mxPoint x="12" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-21" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Evaluates a String as&lt;br&gt;an infix expression&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="496" y="114" width="120" height="36" as="geometry">
+            <mxPoint x="3" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.644;entryY=-0.007;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-21" target="R3X1Znr5XBpOc86eTdo5-5" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-23" target="R3X1Znr5XBpOc86eTdo5-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-23" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;Allows calculation of String Expressions&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="240" y="170" width="200" height="30" as="geometry">
+            <mxPoint x="12" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-26" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;application:OpStack&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- opStack: Stack2&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ push(Symbol):void&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ pop(): Symbol&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&amp;nbsp; &amp;nbsp;throws EmptyStack, BadType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ top(): Symbol&lt;/p&gt;&lt;p style=&quot;border-color: var(--border-color); margin: 0px 0px 0px 4px;&quot;&gt;&amp;nbsp; &amp;nbsp;throws EmptyStack, BadType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+size():int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="390" y="355" width="160" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-27" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;application:Stack2&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- entries: ArrayList&amp;lt;Entry&amp;gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- size: int&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ push(Entry):void&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ pop(): Entry&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&amp;nbsp; &amp;nbsp;throws EmptyStack&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ top(): Entry&lt;/p&gt;&lt;p style=&quot;border-color: var(--border-color); margin: 0px 0px 0px 4px;&quot;&gt;&amp;nbsp; &amp;nbsp;throws EmptyStack&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+size():int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="270" y="545" width="160" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-28" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-27" target="R3X1Znr5XBpOc86eTdo5-7" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="200" y="280" as="sourcePoint" />
+            <mxPoint x="360" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-29" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0.816;exitY=-0.031;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.04;entryY=0.965;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-4" target="R3X1Znr5XBpOc86eTdo5-3" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="200" y="280" as="sourcePoint" />
+            <mxPoint x="360" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-30" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0.95;entryY=0.996;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.363;exitY=-0.012;exitDx=0;exitDy=0;exitPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-5" target="R3X1Znr5XBpOc86eTdo5-3" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="200" y="280" as="sourcePoint" />
+            <mxPoint x="360" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-31" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="R3X1Znr5XBpOc86eTdo5-2" target="R3X1Znr5XBpOc86eTdo5-26" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="430" y="585" as="sourcePoint" />
+            <mxPoint x="520" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-35" value="facade" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="R3X1Znr5XBpOc86eTdo5-31" vertex="1" connectable="0">
+          <mxGeometry x="-0.0293" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-37" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;application:Entry&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;-number: float&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;-other: Symbol&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;-str: String&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;-type: Type&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+Entry(float value)&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+Entry(Symbol which)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+Entry(String)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+getType(): Type&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+getString(): String&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&amp;nbsp; throws BadType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+getSymbol(): Symbol&amp;nbsp;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&amp;nbsp; throws BadType&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;background-color: initial;&quot;&gt;+getValue(): float&lt;/span&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&amp;nbsp; throws BadType&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="260" y="750" width="160" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-38" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0.556;exitY=0.004;exitDx=0;exitDy=0;exitPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-37" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="210" y="660" as="sourcePoint" />
+            <mxPoint x="370" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-39" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-13" target="R3X1Znr5XBpOc86eTdo5-37" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="210" y="660" as="sourcePoint" />
+            <mxPoint x="370" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-40" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=-0.004;exitY=0.934;exitDx=0;exitDy=0;exitPerimeter=0;backgroundOutline=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-14" target="R3X1Znr5XBpOc86eTdo5-37" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="210" y="660" as="sourcePoint" />
+            <mxPoint x="370" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-43" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;The possible values &lt;br&gt;stored in an Entry&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="70" y="730" width="110" height="50" as="geometry">
+            <mxPoint x="12" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-44" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.012;entryY=0.146;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-43" target="R3X1Znr5XBpOc86eTdo5-37" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-45" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.007;entryY=0.21;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-43" target="R3X1Znr5XBpOc86eTdo5-37" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-46" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-43" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="815" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-48" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;The type of the &quot;active&quot; value in this Entry&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="60" y="890" width="130" height="50" as="geometry">
+            <mxPoint x="12" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-49" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-48" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-50" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;The non-number tokens possible in an expression&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="513" y="521" width="140" height="50" as="geometry">
+            <mxPoint x="18" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.542;entryY=-0.014;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-50" target="R3X1Znr5XBpOc86eTdo5-13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-52" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;The posssible &quot;types&quot; of &lt;br&gt;an Entry object&lt;br&gt;&lt;/font&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="486" y="943" width="140" height="50" as="geometry">
+            <mxPoint x="18" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.399;entryY=1.006;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-52" target="R3X1Znr5XBpOc86eTdo5-14" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="570" y="930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-3" value="&lt;p style=&quot;line-height: 0%;&quot;&gt;0...&lt;/p&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1" connectable="0">
+          <mxGeometry x="352.0035107517357" y="762.0017593536095" as="geometry">
+            <mxPoint x="-6" y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-7" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="R3X1Znr5XBpOc86eTdo5-2" target="R3X1Znr5XBpOc86eTdo5-4" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="181" y="378" as="sourcePoint" />
+            <mxPoint x="51" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-9" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=0.794;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.006;entryY=0.831;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-7" target="R3X1Znr5XBpOc86eTdo5-5" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="350" y="403" as="sourcePoint" />
+            <mxPoint x="245" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-11" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.819;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-26" target="R3X1Znr5XBpOc86eTdo5-5" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="391" y="355" as="sourcePoint" />
+            <mxPoint x="670" y="266" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-15" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0.989;entryY=0.35;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.316;exitY=-0.018;exitDx=0;exitDy=0;exitPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" target="R3X1Znr5XBpOc86eTdo5-6" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="486" y="268" as="sourcePoint" />
+            <mxPoint x="437" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="R3X1Znr5XBpOc86eTdo5-5" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;application:StandardCalc&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- numStack: NumStack&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- opStack: OpStack&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- precendence(symbol: Symbol)&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- performOperation(symbol: Symbol)&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;border-color: var(--border-color); margin: 0px 0px 0px 4px;&quot;&gt;+ evaluateInfix(expression: String)&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;border-color: var(--border-color); margin: 0px 0px 0px 4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="486" y="186" width="160" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-16" value="" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1.013;exitY=0.569;exitDx=0;exitDy=0;exitPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="R3X1Znr5XBpOc86eTdo5-4" target="R3X1Znr5XBpOc86eTdo5-6" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="196" y="271" as="sourcePoint" />
+            <mxPoint x="143" y="261" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T9pBNsWv_DAi68QOzzID-1" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;b&gt;application:OpType&lt;/b&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;STANDARD&lt;/u&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;u&gt;REV_POLISH&lt;/u&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;" parent="R3X1Znr5XBpOc86eTdo5-2" vertex="1">
+          <mxGeometry x="230" y="375" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="T9pBNsWv_DAi68QOzzID-2" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" parent="R3X1Znr5XBpOc86eTdo5-2" target="R3X1Znr5XBpOc86eTdo5-4" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="298" y="372" as="sourcePoint" />
+            <mxPoint x="190" y="438" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T9pBNsWv_DAi68QOzzID-3" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.013;entryY=0.625;entryDx=0;entryDy=0;entryPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" target="R3X1Znr5XBpOc86eTdo5-5" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="362" y="378" as="sourcePoint" />
+            <mxPoint x="260" y="315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="T9pBNsWv_DAi68QOzzID-4" value="" style="endArrow=diamondThin;endFill=0;endSize=24;html=1;rounded=0;exitX=0.813;exitY=-0.05;exitDx=0;exitDy=0;entryX=0.932;entryY=0.993;entryDx=0;entryDy=0;entryPerimeter=0;exitPerimeter=0;" parent="R3X1Znr5XBpOc86eTdo5-2" source="T9pBNsWv_DAi68QOzzID-1" target="R3X1Znr5XBpOc86eTdo5-3" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="372" y="388" as="sourcePoint" />
+            <mxPoint x="498" y="296" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-22" value="" style="curved=1;endArrow=classic;html=1;rounded=0;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="o-XdoUrNxBxSu6kzfxyW-13" target="R3X1Znr5XBpOc86eTdo5-3" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="370" y="420" as="sourcePoint" />
+            <mxPoint x="420" y="370" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="370" y="430" />
+              <mxPoint x="380" y="180" />
+              <mxPoint x="410" y="110" />
+              <mxPoint x="470" y="90" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-24" value="updates view" style="rounded=0;whiteSpace=wrap;html=1;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="-70" y="555" width="90" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-26" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.008;entryY=0.069;entryDx=0;entryDy=0;exitX=1.019;exitY=0.417;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="o-XdoUrNxBxSu6kzfxyW-14" target="R3X1Znr5XBpOc86eTdo5-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="261" y="200" as="sourcePoint" />
+            <mxPoint x="139" y="-190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-27" value="&lt;span style=&quot;font-size: 10px;&quot;&gt;The View interacts with controller through observer methods&lt;br&gt;&lt;/span&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="-110" y="490" width="130" height="51.25" as="geometry">
+            <mxPoint x="-1" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bMR7BVD_SenV2_ImnEcd-29" value="&lt;span style=&quot;font-size: 10px;&quot;&gt;The Controller interacts with Model to perform calculations and manage the operation type&lt;br&gt;&lt;/span&gt;" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=mxgraph.basic.corner_round_rect;dx=6;whiteSpace=wrap;movableLabel=1;labelPosition=center;align=left;fillColor=#fff2cc;strokeColor=#d6b656;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="260" y="504.38" width="130" height="75.62" as="geometry">
+            <mxPoint x="-1" y="4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
